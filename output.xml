@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.11.0 on win32)" generated="2025-07-29T00:56:31.646431" rpa="false" schemaversion="5">
+<suite id="s1" name="Amazon" source="C:\Users\Lenovo\Desktop\New\amazon">
+<suite id="s1-s1" name="Tests" source="C:\Users\Lenovo\Desktop\New\amazon\tests">
+<suite id="s1-s1-s1" name="0001 Verify By Clicking Sell Top Category System Navigates To The Sell Page" source="C:\Users\Lenovo\Desktop\New\amazon\tests\0001_Verify_By_Clicking_Sell_Top_Category_System_Navigates_To_The_Sell_Page.robot">
+<kw name="User Opens Browser" owner="Setup" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:32.498882" level="INFO">Opening browser 'chrome' to base url 'https://www.amazon.com/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-07-29T00:56:32.498882" elapsed="2.595895"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.097097" elapsed="0.074364"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.171461" elapsed="0.008744"/>
+</kw>
+<kw name="Handle Continue Shopping Interruption" owner="Helper">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:35.262245" level="INFO">Element '//button[@type="submit" and text()="Continue shopping"]' is displayed.</msg>
+<arg>${CONTINUE_SHOPPING_BUTTON}</arg>
+<arg>timeout=5s</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.182921" elapsed="0.079324"/>
+</kw>
+<msg time="2025-07-29T00:56:35.262245" level="INFO">${is_present} = True</msg>
+<var>${is_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>${CONTINUE_SHOPPING_BUTTON}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.182921" elapsed="0.079324"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:35.270261" level="INFO">Clicking element '//button[@type="submit" and text()="Continue shopping"]'.</msg>
+<arg>${CONTINUE_SHOPPING_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.270261" elapsed="0.169910"/>
+</kw>
+<arg>${is_present}</arg>
+<arg>Click Element</arg>
+<arg>${CONTINUE_SHOPPING_BUTTON}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.262245" elapsed="0.177926"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//a[@aria-label="Amazon"]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.440171" elapsed="2.863540"/>
+</kw>
+<arg>${is_present}</arg>
+<arg>Wait Until Page Contains Element</arg>
+<arg>//a[@aria-label="Amazon"]</arg>
+<arg>timeout=10s</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-07-29T00:56:35.440171" elapsed="2.864555"/>
+</kw>
+<doc>Handles the Amazon anti-bot screen by clicking 'Continue shopping' if it appears</doc>
+<status status="PASS" start="2025-07-29T00:56:35.181425" elapsed="3.123404"/>
+</kw>
+<kw name="Dismiss Delivery Toast If Present" owner="Home_Page">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${HOME_PAGE_DISMISS_TOAST_BUTTON}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.304829" elapsed="0.025617"/>
+</kw>
+<msg time="2025-07-29T00:56:38.331483" level="INFO">${toast_visible} = True</msg>
+<var>${toast_visible}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${HOME_PAGE_DISMISS_TOAST_BUTTON}</arg>
+<arg>timeout=5s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.304829" elapsed="0.026654"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:38.331483" level="INFO">Clicking element '//input[@data-action-type="DISMISS"]'.</msg>
+<arg>${HOME_PAGE_DISMISS_TOAST_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.331483" elapsed="0.150717"/>
+</kw>
+<arg>${toast_visible}</arg>
+<arg>Click Element</arg>
+<arg>${HOME_PAGE_DISMISS_TOAST_BUTTON}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.331483" elapsed="0.150717"/>
+</kw>
+<doc>Dismisses the delivery location popup toast if it appears</doc>
+<status status="PASS" start="2025-07-29T00:56:38.304829" elapsed="0.177371"/>
+</kw>
+<doc>This keyword is used to open browser</doc>
+<status status="PASS" start="2025-07-29T00:56:32.498882" elapsed="5.983318"/>
+</kw>
+<test id="s1-s1-s1-t1" name="Test Case 1 TC0001 Verify by clicking &quot;Sell&quot; top category system navigates to the &quot;Sell&quot; page" line="10">
+<kw name="Given User opens Amazon page">
+<kw name="Title Should Contain" owner="Helper">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:38.495335" level="INFO">${title} = Amazon.com. Spend less. Smile more.</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.485274" elapsed="0.010061"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.496778" elapsed="0.000000"/>
+</kw>
+<arg>Amazon.com</arg>
+<doc>This keyword is used to verify that the current page title contains the expected string.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.485274" elapsed="0.011504"/>
+</kw>
+<doc>This keyword is used to verify the Amazon homepage has loaded by checking the page title.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.484204" elapsed="0.012574"/>
+</kw>
+<kw name="Then User clicks on &quot;Today's Deals&quot; in the top menu and verifies the selected page is navigated">
+<kw name="Click On The Top Menu Link And Navigate To The Selected Page" owner="Home_Page">
+<kw name="Click On Navigation Link" owner="Home_Page">
+<kw name="Construct Locator" owner="Helper">
+<kw name="Replace String" owner="String">
+<msg time="2025-07-29T00:56:38.496778" level="INFO">${locator} = //a[text()="Today's Deals"]</msg>
+<var>${locator}</var>
+<arg>${replacable_locator}</arg>
+<arg>${HELPER_REPLACABLE_VALUE}</arg>
+<arg>${replacing_value}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.496778" elapsed="0.004004"/>
+</kw>
+<return>
+<value>${locator}</value>
+<status status="PASS" start="2025-07-29T00:56:38.500782" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-29T00:56:38.500782" level="INFO">${locator} = //a[text()="Today's Deals"]</msg>
+<var>${locator}</var>
+<arg>${HOME_PAGE_HEADER_NAV_LINKS}</arg>
+<arg>${option}</arg>
+<doc>This keyword is used to construct a locator string by replacing placeholder with actual value</doc>
+<status status="PASS" start="2025-07-29T00:56:38.496778" elapsed="0.004004"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.500782" elapsed="0.026982"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:38.527764" level="INFO">Clicking element '//a[text()="Today's Deals"]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:38.527764" elapsed="1.815796"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to click on a top header navigation link based on the link name</doc>
+<status status="PASS" start="2025-07-29T00:56:38.496778" elapsed="1.846782"/>
+</kw>
+<kw name="Title Should Contain" owner="Helper">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:40.445413" level="INFO">${title} = Today's Deals</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:40.343560" elapsed="0.101853"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-29T00:56:40.459704" elapsed="0.000506"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to verify that the current page title contains the expected string.</doc>
+<status status="PASS" start="2025-07-29T00:56:40.343560" elapsed="0.116650"/>
+</kw>
+<arg>Today's Deals</arg>
+<doc>This keyword is used to click on top navigation link and verifies navigation occurred by checking
+ page title</doc>
+<status status="PASS" start="2025-07-29T00:56:38.496778" elapsed="1.964015"/>
+</kw>
+<doc>This keyword is used to click on the "Today's Deals" link from the home page</doc>
+<status status="PASS" start="2025-07-29T00:56:38.496778" elapsed="1.964015"/>
+</kw>
+<kw name="And User clicks on &quot;Registry&quot; in the top menu and verifies the selected page is navigated">
+<kw name="Click On The Top Menu Link And Navigate To The Selected Page" owner="Home_Page">
+<kw name="Click On Navigation Link" owner="Home_Page">
+<kw name="Construct Locator" owner="Helper">
+<kw name="Replace String" owner="String">
+<msg time="2025-07-29T00:56:40.461823" level="INFO">${locator} = //a[text()="Registry"]</msg>
+<var>${locator}</var>
+<arg>${replacable_locator}</arg>
+<arg>${HELPER_REPLACABLE_VALUE}</arg>
+<arg>${replacing_value}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2025-07-29T00:56:40.461823" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${locator}</value>
+<status status="PASS" start="2025-07-29T00:56:40.461823" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-29T00:56:40.461823" level="INFO">${locator} = //a[text()="Registry"]</msg>
+<var>${locator}</var>
+<arg>${HOME_PAGE_HEADER_NAV_LINKS}</arg>
+<arg>${option}</arg>
+<doc>This keyword is used to construct a locator string by replacing placeholder with actual value</doc>
+<status status="PASS" start="2025-07-29T00:56:40.461823" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:40.461823" elapsed="0.120476"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:40.582299" level="INFO">Clicking element '//a[text()="Registry"]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:40.582299" elapsed="1.647658"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to click on a top header navigation link based on the link name</doc>
+<status status="PASS" start="2025-07-29T00:56:40.461823" elapsed="1.768134"/>
+</kw>
+<kw name="Title Should Contain" owner="Helper">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:42.259756" level="INFO">${title} = Amazon Registry &amp; Gifting</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:42.229957" elapsed="0.029799"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-29T00:56:42.259756" elapsed="0.001742"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to verify that the current page title contains the expected string.</doc>
+<status status="PASS" start="2025-07-29T00:56:42.229957" elapsed="0.031541"/>
+</kw>
+<arg>Registry</arg>
+<doc>This keyword is used to click on top navigation link and verifies navigation occurred by checking
+ page title</doc>
+<status status="PASS" start="2025-07-29T00:56:40.461823" elapsed="1.799675"/>
+</kw>
+<doc>This keyword is used to click on the "Registry" link from the home page</doc>
+<status status="PASS" start="2025-07-29T00:56:40.461298" elapsed="1.800200"/>
+</kw>
+<kw name="Then User clicks on &quot;Prime Video&quot; in the top menu and verifies the selected page is navigated">
+<kw name="Click On The Top Menu Link And Navigate To The Selected Page" owner="Home_Page">
+<kw name="Click On Navigation Link" owner="Home_Page">
+<kw name="Construct Locator" owner="Helper">
+<kw name="Replace String" owner="String">
+<msg time="2025-07-29T00:56:42.267200" level="INFO">${locator} = //a[text()="Prime Video"]</msg>
+<var>${locator}</var>
+<arg>${replacable_locator}</arg>
+<arg>${HELPER_REPLACABLE_VALUE}</arg>
+<arg>${replacing_value}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2025-07-29T00:56:42.266033" elapsed="0.001167"/>
+</kw>
+<return>
+<value>${locator}</value>
+<status status="PASS" start="2025-07-29T00:56:42.267200" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-29T00:56:42.267200" level="INFO">${locator} = //a[text()="Prime Video"]</msg>
+<var>${locator}</var>
+<arg>${HOME_PAGE_HEADER_NAV_LINKS}</arg>
+<arg>${option}</arg>
+<doc>This keyword is used to construct a locator string by replacing placeholder with actual value</doc>
+<status status="PASS" start="2025-07-29T00:56:42.266033" elapsed="0.002506"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:42.268814" elapsed="0.034263"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:42.303077" level="INFO">Clicking element '//a[text()="Prime Video"]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:42.303077" elapsed="2.714379"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to click on a top header navigation link based on the link name</doc>
+<status status="PASS" start="2025-07-29T00:56:42.264662" elapsed="2.752794"/>
+</kw>
+<kw name="Title Should Contain" owner="Helper">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:45.304914" level="INFO">${title} = Prime Video: Watch movies, TV shows, sports, and live TV</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:45.018507" elapsed="0.286407"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-29T00:56:45.304914" elapsed="0.000000"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to verify that the current page title contains the expected string.</doc>
+<status status="PASS" start="2025-07-29T00:56:45.018507" elapsed="0.286407"/>
+</kw>
+<arg>Prime Video</arg>
+<doc>This keyword is used to click on top navigation link and verifies navigation occurred by checking
+ page title</doc>
+<status status="PASS" start="2025-07-29T00:56:42.264026" elapsed="3.040888"/>
+</kw>
+<doc>This keyword is used to click on the "Prime Video" link from the home page</doc>
+<status status="PASS" start="2025-07-29T00:56:42.262858" elapsed="3.044036"/>
+</kw>
+<kw name="And User clicks on &quot;Gift Cards&quot; in the top menu and verifies the selected page is navigated">
+<kw name="Click On The Top Menu Link And Navigate To The Selected Page" owner="Home_Page">
+<kw name="Click On Navigation Link" owner="Home_Page">
+<kw name="Construct Locator" owner="Helper">
+<kw name="Replace String" owner="String">
+<msg time="2025-07-29T00:56:45.307956" level="INFO">${locator} = //a[text()="Gift Cards"]</msg>
+<var>${locator}</var>
+<arg>${replacable_locator}</arg>
+<arg>${HELPER_REPLACABLE_VALUE}</arg>
+<arg>${replacing_value}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2025-07-29T00:56:45.307956" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${locator}</value>
+<status status="PASS" start="2025-07-29T00:56:45.307956" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-29T00:56:45.307956" level="INFO">${locator} = //a[text()="Gift Cards"]</msg>
+<var>${locator}</var>
+<arg>${HOME_PAGE_HEADER_NAV_LINKS}</arg>
+<arg>${option}</arg>
+<doc>This keyword is used to construct a locator string by replacing placeholder with actual value</doc>
+<status status="PASS" start="2025-07-29T00:56:45.307956" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:45.307956" elapsed="0.085882"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:45.393838" level="INFO">Clicking element '//a[text()="Gift Cards"]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:45.393838" elapsed="4.296817"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to click on a top header navigation link based on the link name</doc>
+<status status="PASS" start="2025-07-29T00:56:45.307956" elapsed="4.382699"/>
+</kw>
+<kw name="Title Should Contain" owner="Helper">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:49.784030" level="INFO">${title} = Amazon.com Gift Cards</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:49.690655" elapsed="0.093375"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-29T00:56:49.784030" elapsed="0.000000"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to verify that the current page title contains the expected string.</doc>
+<status status="PASS" start="2025-07-29T00:56:49.690655" elapsed="0.093375"/>
+</kw>
+<arg>Gift Cards</arg>
+<doc>This keyword is used to click on top navigation link and verifies navigation occurred by checking
+ page title</doc>
+<status status="PASS" start="2025-07-29T00:56:45.307956" elapsed="4.484086"/>
+</kw>
+<doc>This keyword is used to click on the "Gift Cards" link from the home page</doc>
+<status status="PASS" start="2025-07-29T00:56:45.306894" elapsed="4.485148"/>
+</kw>
+<kw name="Then User clicks on &quot;Customer Service&quot; in the top menu and verifies the selected page is navigated">
+<kw name="Click On The Top Menu Link And Navigate To The Selected Page" owner="Home_Page">
+<kw name="Click On Navigation Link" owner="Home_Page">
+<kw name="Construct Locator" owner="Helper">
+<kw name="Replace String" owner="String">
+<msg time="2025-07-29T00:56:49.799420" level="INFO">${locator} = //a[text()="Customer Service"]</msg>
+<var>${locator}</var>
+<arg>${replacable_locator}</arg>
+<arg>${HELPER_REPLACABLE_VALUE}</arg>
+<arg>${replacing_value}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2025-07-29T00:56:49.792042" elapsed="0.007378"/>
+</kw>
+<return>
+<value>${locator}</value>
+<status status="PASS" start="2025-07-29T00:56:49.799420" elapsed="0.001040"/>
+</return>
+<msg time="2025-07-29T00:56:49.800460" level="INFO">${locator} = //a[text()="Customer Service"]</msg>
+<var>${locator}</var>
+<arg>${HOME_PAGE_HEADER_NAV_LINKS}</arg>
+<arg>${option}</arg>
+<doc>This keyword is used to construct a locator string by replacing placeholder with actual value</doc>
+<status status="PASS" start="2025-07-29T00:56:49.792042" elapsed="0.008418"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:49.800460" elapsed="0.138258"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:49.938718" level="INFO">Clicking element '//a[text()="Customer Service"]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:49.938718" elapsed="1.365249"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to click on a top header navigation link based on the link name</doc>
+<status status="PASS" start="2025-07-29T00:56:49.792042" elapsed="1.511925"/>
+</kw>
+<kw name="Title Should Contain" owner="Helper">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:51.317571" level="INFO">${title} = Help &amp; Contact Us - Amazon Customer Service</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:51.303967" elapsed="0.013604"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-29T00:56:51.319974" elapsed="0.000000"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to verify that the current page title contains the expected string.</doc>
+<status status="PASS" start="2025-07-29T00:56:51.303967" elapsed="0.016007"/>
+</kw>
+<arg>Customer Service</arg>
+<doc>This keyword is used to click on top navigation link and verifies navigation occurred by checking
+ page title</doc>
+<status status="PASS" start="2025-07-29T00:56:49.792042" elapsed="1.527932"/>
+</kw>
+<doc>This keyword is used to click on the "Customer Service" link from the home page</doc>
+<status status="PASS" start="2025-07-29T00:56:49.792042" elapsed="1.527932"/>
+</kw>
+<kw name="And User clicks on &quot;Sell&quot; in the top menu and verifies the selected page is navigated">
+<kw name="Click On The Top Menu Link And Navigate To The Selected Page" owner="Home_Page">
+<kw name="Click On Navigation Link" owner="Home_Page">
+<kw name="Construct Locator" owner="Helper">
+<kw name="Replace String" owner="String">
+<msg time="2025-07-29T00:56:51.326021" level="INFO">${locator} = //a[text()="Sell"]</msg>
+<var>${locator}</var>
+<arg>${replacable_locator}</arg>
+<arg>${HELPER_REPLACABLE_VALUE}</arg>
+<arg>${replacing_value}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2025-07-29T00:56:51.326021" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${locator}</value>
+<status status="PASS" start="2025-07-29T00:56:51.326021" elapsed="0.000000"/>
+</return>
+<msg time="2025-07-29T00:56:51.326021" level="INFO">${locator} = //a[text()="Sell"]</msg>
+<var>${locator}</var>
+<arg>${HOME_PAGE_HEADER_NAV_LINKS}</arg>
+<arg>${option}</arg>
+<doc>This keyword is used to construct a locator string by replacing placeholder with actual value</doc>
+<status status="PASS" start="2025-07-29T00:56:51.319974" elapsed="0.006047"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-29T00:56:51.326021" elapsed="0.059934"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:51.385955" level="INFO">Clicking element '//a[text()="Sell"]'.</msg>
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-29T00:56:51.385955" elapsed="2.061221"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to click on a top header navigation link based on the link name</doc>
+<status status="PASS" start="2025-07-29T00:56:51.319974" elapsed="2.127202"/>
+</kw>
+<kw name="Title Should Contain" owner="Helper">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-07-29T00:56:53.597093" level="INFO">${title} = Amazon.com: Sell Products Online with Selling on Amazon.</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-07-29T00:56:53.449685" elapsed="0.147408"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>${expected}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-29T00:56:53.597093" elapsed="0.000000"/>
+</kw>
+<arg>${option}</arg>
+<doc>This keyword is used to verify that the current page title contains the expected string.</doc>
+<status status="PASS" start="2025-07-29T00:56:53.449685" elapsed="0.147408"/>
+</kw>
+<arg>Sell</arg>
+<doc>This keyword is used to click on top navigation link and verifies navigation occurred by checking
+ page title</doc>
+<status status="PASS" start="2025-07-29T00:56:51.319974" elapsed="2.279132"/>
+</kw>
+<doc>This keyword is used to click on the "Sell" link from the home page</doc>
+<status status="PASS" start="2025-07-29T00:56:51.319974" elapsed="2.279132"/>
+</kw>
+<tag>regression_test</tag>
+<status status="PASS" start="2025-07-29T00:56:38.482200" elapsed="15.116906"/>
+</test>
+<kw name="User Closes Browser" owner="Setup" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-07-29T00:56:53.600720" elapsed="2.354160"/>
+</kw>
+<doc>This keyword is used to close the currently open browser</doc>
+<status status="PASS" start="2025-07-29T00:56:53.600720" elapsed="2.354160"/>
+</kw>
+<doc>TC0001 Verify by clicking "Sell" top category system navigates to the "Sell" page</doc>
+<status status="PASS" start="2025-07-29T00:56:31.708169" elapsed="24.246711"/>
+</suite>
+<status status="PASS" start="2025-07-29T00:56:31.703389" elapsed="24.267123"/>
+</suite>
+<status status="PASS" start="2025-07-29T00:56:31.650238" elapsed="24.320274"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">regression_test</stat>
+</tag>
+<suite>
+<stat name="Amazon" id="s1" pass="1" fail="0" skip="0">Amazon</stat>
+<stat name="Tests" id="s1-s1" pass="1" fail="0" skip="0">Amazon.Tests</stat>
+<stat name="0001 Verify By Clicking Sell Top Category System Navigates To The Sell Page" id="s1-s1-s1" pass="1" fail="0" skip="0">Amazon.Tests.0001 Verify By Clicking Sell Top Category System Navigates To The Sell Page</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-07-29T00:56:31.490984" level="WARN">Error in file 'C:\Users\Lenovo\Desktop\New\amazon\resources\Helper.robot' on line 27: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+<msg time="2025-07-29T00:56:32.464844" level="WARN">Error in file 'C:\Users\Lenovo\Desktop\New\amazon\resources\Helper.robot' on line 27: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+</errors>
+</robot>

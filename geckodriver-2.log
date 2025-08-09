@@ -1,0 +1,12 @@
+1753611581555	geckodriver	INFO	Listening on 127.0.0.1:64103
+1753611584662	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "--marionette" "--remote-debugging-port" "64104" "--remote-allow-hosts" "localhost" "-no-remote" "-profile" "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\rust_mozprofileNE0480"
+console.warn: services.settings: Ignoring preference override of remote settings server
+console.warn: services.settings: Allow by setting MOZ_REMOTE_SETTINGS_DEVTOOLS=1 in the environment
+Dynamically enable window occlusion 0
+1753611585391	Marionette	INFO	Marionette enabled
+1753611585617	Marionette	INFO	Listening on port 64118
+WebDriver BiDi listening on ws://127.0.0.1:64104
+Read port: 64118
+1753611585911	RemoteAgent	WARN	TLS certificate errors will be ignored for this session
+Exiting due to channel error.
+Exiting due to channel error.
